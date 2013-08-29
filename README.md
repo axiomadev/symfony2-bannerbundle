@@ -1,0 +1,76 @@
+Axioma Banner Bundle
+======================
+
+Banner system integration
+
+Features
+-------------
+
+    - Adds fully functional section to the SonataAdmin
+    - Banner rendering
+
+Installation
+-------------
+    1. Download TranslationBundle via composer
+    2. Enable the Bundle
+    3. Install assets
+
+
+    - Add line to the block "require":
+        "axioma/translation-bundle": "dev-master"
+
+    - Add block "repositories" if not exists or add line to existing:
+        "repositories":{
+            "axioma/translation-bundle":{ "type":"git", "url":"git@lab.axioma.lv:symfony2/translationbundle.git" }
+        },
+
+    - Run composer install
+
+    - Enable bundle in AppKernel.php:
+        "new Axioma\BannerBundle\BannerBundle(),"
+
+    - Install new assets:
+        php app/console assets:publish web --symlink
+
+    - Add route
+        axioma_banners:
+            resource: "@BannerBundle/Resources/config/routing.yml"
+            prefix:   /
+
+#Configuration example
+============
+
+You can configure default query parameter names and templates
+
+**Default**
+```yaml
+axioma.banners:
+    banner_class: BannerBundle:Banner
+    spots:
+        header:
+            name: Header
+            template: 'BannerBundle:Banner:show.html.twig'
+            params:
+                max_count: 1
+                max_width: 600
+                max_height: 200
+                order_by: id
+                order_deriction: asc
+        footer:
+            name: Footer
+            template: 'BannerBundle:Banner:show.html.twig'
+            params:
+                max_count: 1
+                max_width: 600
+                max_height: 200
+                order_by: random  # view random banner(s)
+                order_deriction: asc
+```
+
+**Minimal**
+```yaml
+banner:
+    spots:
+        right:
+            name: Right
+            params: ~

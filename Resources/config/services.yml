@@ -1,0 +1,14 @@
+parameters:
+    axioma.banner.twig.extention.class: Axioma\BannerBundle\Twig\BannerExtension
+    axioma.banner.services.banner.class: Axioma\BannerBundle\Services\Banner
+
+services:
+    axioma.banner_manager:
+        class: %axioma.banner.services.banner.class%
+        arguments: [ @doctrine.orm.entity_manager, @service_container, %banner_options% ]
+
+    axioma.twig.banner_extension:
+        class: %axioma.banner.twig.extention.class%
+        arguments: [ @axioma.banner_manager ]
+        tags:
+            - { name: twig.extension }
