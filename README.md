@@ -37,12 +37,16 @@ Installation
             resource: "@BannerBundle/Resources/config/routing.yml"
             prefix:   /
 
+    - Create your own Banner entity and implement BannerInterface
+    - Define admin service for banners
+
 #Configuration example
 ============
 
 You can configure default query parameter names and templates
 
 **Default**
+
 ```yaml
 banner:
     banner_class: BannerBundle:Banner
