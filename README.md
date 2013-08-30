@@ -72,6 +72,7 @@ banner:
 ```
 
 **Minimal**
+
 ```yaml
 banner:
     spots:
