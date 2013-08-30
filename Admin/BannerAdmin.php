@@ -6,7 +6,6 @@ use Sonata\AdminBundle\Admin\Admin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
-use FindCapacity\Entity\Banner;
 
 
 class BannerAdmin extends Admin
@@ -41,11 +40,9 @@ class BannerAdmin extends Admin
                     'choices' => $this->getAllowedSpots()
                 )
             ))
-
             ->add('title', null, array(
                 'label' => 'Title'
-            ))
-        ;
+            ));
     }
 
     /**
@@ -78,8 +75,7 @@ class BannerAdmin extends Admin
                     'edit' => array(),
                     'delete' => array()
                 )
-            ))
-        ;
+            ));
     }
 
     /**
@@ -107,17 +103,16 @@ class BannerAdmin extends Admin
             ->add('enabled', null, array(
                 'label' => 'Is enabled',
                 'required' => false
-            ))
-        ;
+            ));
     }
 
     protected function getAllowedSpots()
     {
         $conatiner = $this->getConfigurationPool()->getContainer();
-
         $spots = $conatiner->parameters['banner_options']['spots'];
 
         $allowedSpots = array();
+
         foreach($spots as $i => $spot) {
             $allowedSpots[$i] = $spot['name'];
         }
