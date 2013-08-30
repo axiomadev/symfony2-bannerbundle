@@ -14,14 +14,17 @@ Installation
     1. Download TranslationBundle via composer
     2. Enable the Bundle
     3. Install assets
+    4. Import routes
+    5. Create Banner Entity
+    6. Define admin service
 
 
     - Add line to the block "require":
-        "axioma/translation-bundle": "dev-master"
+        "axioma/banner-bundle": "dev-master"
 
     - Add block "repositories" if not exists or add line to existing:
         "repositories":{
-            "axioma/translation-bundle":{ "type":"git", "url":"git@lab.axioma.lv:symfony2/translationbundle.git" }
+            "axioma/banner-bundle":{ "type":"git", "url":"git@lab.axioma.lv:symfony2/bannerbundle.git" }
         },
 
     - Run composer install
@@ -40,7 +43,7 @@ Installation
     - Create your own Banner entity and implement BannerInterface
     - Define admin service for banners
 
-#Configuration example
+Configuration example
 ============
 
 You can configure default query parameter names and templates
