@@ -50,7 +50,9 @@ Installation
 Configuration example
 ============
 
+
 You can configure default query parameter names and templates
+
 
 **Default**
 
