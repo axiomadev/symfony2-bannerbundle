@@ -36,7 +36,7 @@ interface BannerInterface
     /**
      * @return mixed
      */
-    public function getEnabled();
+    public function getIsActive();
 
     /**
      * @param $clickCount

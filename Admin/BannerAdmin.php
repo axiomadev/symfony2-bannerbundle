@@ -64,8 +64,8 @@ class BannerAdmin extends Admin
                 'label' => 'Spot',
                 'sortable' => false
             ))
-            ->add('enabled', null, array(
-                'label' => 'Is enabled',
+            ->add('isActive', null, array(
+                'label' => 'Is Active',
                 'sortable' => false,
                 'editable' => true
             ))
@@ -100,8 +100,8 @@ class BannerAdmin extends Admin
             ->add('link', 'url', array(
                 'label' => 'Link'
             ))
-            ->add('enabled', null, array(
-                'label' => 'Is enabled',
+            ->add('isActive', null, array(
+                'label' => 'Is Active',
                 'required' => false
             ));
     }

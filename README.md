@@ -44,7 +44,7 @@ You can configure default query parameter names and templates
 
 **Default**
 ```yaml
-axioma.banners:
+banner:
     banner_class: BannerBundle:Banner
     spots:
         header:
