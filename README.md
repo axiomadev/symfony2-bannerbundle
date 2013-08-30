@@ -17,6 +17,7 @@ Installation
     4. Import routes
     5. Create Banner Entity
     6. Define admin service
+    7. Render banner
 
 
     - Add line to the block "require":
@@ -41,7 +42,10 @@ Installation
             prefix:   /
 
     - Create your own Banner entity and implement BannerInterface
+    
     - Define admin service for banners
+    
+    - Render banner with render_banner('spot')
 
 Configuration example
 ============
