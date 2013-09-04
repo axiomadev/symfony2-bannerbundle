@@ -40,9 +40,7 @@ class BannerAdmin extends Admin
                     'choices' => $this->getAllowedSpots()
                 )
             ))
-            ->add('title', null, array(
-                'label' => 'Title'
-            ));
+            ->add('title');
     }
 
     /**
@@ -52,25 +50,20 @@ class BannerAdmin extends Admin
     {
         $listMapper
             ->add('title', null, array(
-                'label' => 'Title',
                 'sortable' => false
             ))
             ->add('banner', null, array(
-                'label' => 'Banner',
                 'template' => 'BannerBundle:Banner:admin_show.html.twig',
                 'sortable' => false
             ))
             ->add('spot', null, array(
-                'label' => 'Spot',
                 'sortable' => false
             ))
             ->add('isActive', null, array(
-                'label' => 'Is Active',
                 'sortable' => false,
                 'editable' => true
             ))
             ->add('_action', '_action', array(
-                'label' => 'Actions',
                 'actions' => array(
                     'edit' => array(),
                     'delete' => array()
@@ -84,24 +77,17 @@ class BannerAdmin extends Admin
     protected function configureFormFields(FormMapper $formMapper)
     {
         $formMapper
-            ->add('title', null, array(
-                'label' => 'Title'
-            ))
+            ->add('title')
             ->add('spot', 'choice', array(
-                'label' => 'Spot',
                 'choices' => $this->getAllowedSpots()
             ))
             // @todo: create own field type for view flash files.
             ->add('banner', 'file', array(
-                'label' => 'Banner',
                 'data_class' => null,
                 'mapped' => true
             ))
-            ->add('link', 'url', array(
-                'label' => 'Link'
-            ))
+            ->add('link', 'url')
             ->add('isActive', null, array(
-                'label' => 'Is Active',
                 'required' => false
             ));
     }
