@@ -55,7 +55,7 @@ class Banner
         if ($params['order_by'] == 'random') {
             $banners = $repository->findBy(array(
                     'spot' => $spot,
-                    'enabled' => true
+                    'isActive' => true
                 ));
 
             shuffle($banners);
@@ -64,7 +64,7 @@ class Banner
             $orderBy = array($params['order_by'] => $orderDirection);
             $banners = $repository->findBy(array(
                     'spot' => $spot,
-                    'enabled' => true
+                    'isActive' => true
                 ), $orderBy, $limit);
         }
 
