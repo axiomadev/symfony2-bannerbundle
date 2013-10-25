@@ -16,7 +16,7 @@ class BannerController extends Controller
      */
     public function goAction($id)
     {
-        $banner_service = $this->get('banner_service');
+        $banner_service = $this->get('axioma.banner_manager');
 
         $link = $banner_service->getLink($id);
 
