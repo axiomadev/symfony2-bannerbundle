@@ -34,7 +34,7 @@ Installation
         "new Axioma\BannerBundle\BannerBundle(),"
 
     - Install new assets:
-        php app/console assets:publish web --symlink
+        php app/console assets:install web --symlink
 
     - Add route
         axioma_banners:
