@@ -1,60 +1,83 @@
 Axioma Banner Bundle
 ======================
 
-Banner system integration
+Add banner system 
 
 Features
 -------------
 
-    - Adds fully functional section to the SonataAdmin
-    - Banner rendering
+- Adds fully functional section to the SonataAdmin
+- Full control of banners on frontend
+
+Preview
+-------------
+![Banner Bundle](http://cl.ly/image/3v3W36333N3c/Screenshot%202014-05-20%2010.27.04.png)
 
 Installation
 -------------
-    1. Download TranslationBundle via composer
-    2. Enable the Bundle
-    3. Install assets
-    4. Import routes
-    5. Create Banner Entity
-    6. Define admin service
-    7. Render banner
 
+1. Add bundle into composer.json
+2. And add axioma repository for all our bundles
+3. Download BannerBundle via composer
+4. Enable the Bundle
+5. Install assets
+6. Add routes for bundle
+7. Configure banner section in config.yml
+8. (Optionally) Create your own Banner entity
+9. (Optionally) Change group for sonata dashboard
+10. (Optionally) Change label for sonata dashboard
+11. Render banners
+12. Custom template example for banner
+***
 
-    - Add line to the block "require":
-        "axioma/banner-bundle": "dev-master"
+#### 1. Add line to the block "require":
 
-    - Add block "repositories" if not exists or add line to existing:
-        "repositories":{
-            "axioma/banner-bundle":{ "type":"git", "url":"git@lab.axioma.lv:symfony2/bannerbundle.git" }
-        },
+```yaml
+"axioma/banner-bundle": "dev-master"
+```
 
-    - Run composer install
+#### 2. Add "repositories" block if not exists or add line to existing:
 
-    - Enable bundle in AppKernel.php:
-        "new Axioma\BannerBundle\BannerBundle(),"
+```yaml
+{
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "http://packages.axioma.lv"
+        }
+    ]
+}
+```
 
-    - Install new assets:
-        php app/console assets:install web --symlink
+#### 3. Run composer
 
-    - Add route
-        axioma_banners:
-            resource: "@BannerBundle/Resources/config/routing.yml"
-            prefix:   /
+```bash
+composer update axioma/banner-bundle
+```
 
-    - Create your own Banner entity and implement BannerInterface
-    
-    - Define admin service for banners
-    
-    - Render banner with render_banner('spot')
+#### 4. Enable bundles in AppKernel.php
 
-Configuration example
-============
+```php
+new Axioma\BannerBundle\BannerBundle(),
+```
 
+#### 5. Install new assets
 
-You can configure default query parameter names and templates
+```bash
+php app/console assets:publish web --symlink
+```
 
+#### 6. Add routes
+:bangbang: *IMPORTANT:* Route should be added BEFORE sonata admin routes (in the beginning of the file)
 
-**Default**
+```yaml
+banners:
+    resource: "@BannerBundle/Resources/config/routing.yml"
+    prefix:   /
+```
+
+#### 7. Configure banner section in config.yml
+You can see all available configuration below. For each spot you can define your own template.
 
 ```yaml
 banner:
@@ -80,11 +103,47 @@ banner:
                 order_deriction: asc
 ```
 
-**Minimal**
+#### 8. (Optionally) Create your own Banner entity
+:bangbang: *IMPORTANT:* Your entity should implement BannerInterface and change banner_class parameter in config
 
+```php
+class Banner extends AttachModel implements BannerInterface
+{
+}
+```
 ```yaml
 banner:
-    spots:
-        right:
-            name: Right
-            params: ~
+    banner_class: CustomBundle:Banner
+```
+
+#### 9. (Optionally) Add parameter to your services.yml
+
+```yaml
+axioma.banner.admin.group: 'Контент'
+```
+
+#### 10. (Optionally) Add parameter to your services.yml
+
+```yaml
+axioma.banner.admin.label: 'Баннеры'
+```
+
+#### 11. Render banner
+
+```twig
+{{ render_banner('spot') }}
+```
+
+#### 12. Custom template example for banner 
+
+```twig
+{% spaceless %}
+    {% for banner in banners %}
+        <a href="{{ path('banner_go', {'id': banner.id}) }}" class="banner">
+            <img width="{{ params.max_width }}" height="{{ params.max_height }}" src="{{ banner.banner }}" alt="{{ banner.title }}">
+        </a>
+    {% endfor %}
+{% endspaceless %}
+
+
+```

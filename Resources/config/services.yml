@@ -1,6 +1,8 @@
 parameters:
     axioma.banner.twig.extention.class: Axioma\BannerBundle\Twig\BannerExtension
     axioma.banner.services.banner.class: Axioma\BannerBundle\Services\Banner
+    axioma.banner.admin.group: 'Контент'
+    axioma.banner.admin.label: 'Баннеры'
 
 services:
     axioma.banner_manager:
@@ -12,3 +14,9 @@ services:
         arguments: [ @axioma.banner_manager ]
         tags:
             - { name: twig.extension }
+
+    axioma.banner.admin:
+        class: Axioma\BannerBundle\Admin\BannerAdmin
+        arguments: [null,Axioma\BannerBundle\Entity\Banner,null]
+        tags:
+            - {name: sonata.admin, manager_type: orm, group: %axioma.banner.admin.group%, label: %axioma.banner.admin.label% }
