@@ -28,6 +28,7 @@ Installation
 10. (Optionally) Change label for sonata dashboard
 11. Render banners
 12. Custom template example for banner
+
 ***
 
 #### 1. Add line to the block "require":
@@ -136,7 +137,7 @@ axioma.banner.admin.label: 'Баннеры'
 
 #### 12. Custom template example for banner 
 
-```twig
+```html
 {% spaceless %}
     {% for banner in banners %}
         <a href="{{ path('banner_go', {'id': banner.id}) }}" class="banner">
@@ -144,6 +145,5 @@ axioma.banner.admin.label: 'Баннеры'
         </a>
     {% endfor %}
 {% endspaceless %}
-
 
 ```
