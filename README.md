@@ -137,11 +137,11 @@ axioma.banner.admin.label: 'Баннеры'
 
 #### 12. Custom template example for banner 
 
-```html
+```twig
 {% spaceless %}
     {% for banner in banners %}
         <a href="{{ path('banner_go', {'id': banner.id}) }}" class="banner">
-            <im g width="{{ params.max_width }}" height="{{ params.max_height }}" src="{{ banner.banner }}" alt="{{ banner.title }}">
+            &lt;img width="{{ params.max_width }}" height="{{ params.max_height }}" src="{{ banner.banner }}" alt="{{ banner.title }}"&gt;
         </a>
     {% endfor %}
 {% endspaceless %}
